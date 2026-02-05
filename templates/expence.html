@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'bst/css/bootstrap.min.css' %}">
+</head>
+<body>
+    <!--Header-->
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h3 class="text-center text-primary">Expence Manager</h3>
+            </div>
+        </div>
+    </div>
+    <!--Header-->
+    <!--Body Section-->
+    <div class="container">
+        <div class="row">
+            <!--Expence Insert-->
+            <div class="col-3">
+                <div class="card">
+                    <form method="post" action="/expence/expence_entry/">
+                        {% csrf_token %}
+                    <div class="row">
+                        <div class="col-12">
+                            <h4 class="text-center">Expence Entry</h4>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Payee</label>
+                                    <input type="text" name="payee" 
+                                    placeholder="Payee" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Amount</label>
+                                    <input type="text" name="amount" 
+                                    placeholder="Amount" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Purpose</label>
+                                    <input type="text" name="purpose" 
+                                    placeholder="Purpse" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Date</label>
+                                    <input type="date" name="date" 
+                                    placeholder="Date" class="form-control">
+                                </div>
+                        </div>
+                         <div class="col-10 offset-md-1 mt-2 mb-3">
+                        <input type="submit" value="Enter" class="btn btn-dark w-100">
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+            <!--Expence Insert-->
+            <!--Expence Display-->
+            <div class="col-9">
+                <!--Pasted-->
+                <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Payee</th>
+      <th scope="col">Amount</th>
+      <th scope="col">Description</th>
+      <th scope="col">Date</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+     {% for item in data %}
+    <tr>
+      <th scope="row">1</th>
+      <td>{{item.payee}}</td>
+      <td>{{item.amount}}</td>
+      <td>{{item.purpose}}</td>
+      <td>{{item.dt}}</td>
+      <td><a href="{%  url 'expence_edit' item.id %}">Edit</a>/<a href="{% url 'expence_delete' item.id %}">Delete</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No expenses found</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+                <!--Pastted-->
+            </div>
+            <!--Expence Display-->
+        </div>
+    </div>
+    <!--Body Section-->
+</body>
+</html>

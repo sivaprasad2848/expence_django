@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'bst/css/bootstrap.min.css' %}">
+</head>
+<body>
+    <!--Header-->
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h3 class="text-center text-primary">Expence Manager</h3>
+            </div>
+        </div>
+    </div>
+    <!--Header-->
+    <!--Body Section-->
+    <div class="container">
+        <div class="row">
+            <!--Expence Insert-->
+            <div class="col-3">
+                <div class="card">
+                    <form method="post" action="/expence/expence_update/">
+                        {% csrf_token %}
+                    <input type="hidden" value="{{data.id}}" name="id">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4 class="text-center">Expence Edit</h4>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Payee</label>
+                                    <input type="text" name="payee" 
+                                    value="{{ data.payee }}" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Amount</label>
+                                    <input type="text" name="amount" 
+                                    value="{{ data.amount }}" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Purpose</label>
+                                    <input type="text" name="purpose" 
+                                   value="{{ data.purpose }}" class="form-control">
+                                </div>
+                        </div>
+                        <div class="col-10 offset-md-1">
+                                <div class="form-group">
+                                    <label for="">Date</label>
+                                    <input type="date" name="date" 
+                                    placeholder="Date" class="form-control">
+                                </div>
+                        </div>
+                         <div class="col-10 offset-md-1 mt-2 mb-3">
+                        <input type="submit" value="Update" class="btn btn-dark w-100">
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+            <!--Expence Insert-->
+            <!--Expence Display-->
+            <div class="col-9">
+         
+                <!--Pastted-->
+            </div>
+            <!--Expence Display-->
+        </div>
+    </div>
+    <!--Body Section-->
+</body>
+</html>
